@@ -1,0 +1,18 @@
+/* medium-zoom 浮层与放大图层 z-index 调整。
+   VitePress sidebar 在桌面端 z-index 通常 ≤ 60，nav ≤ 60。
+   把 zoom overlay/image 抬到 9999，确保点击放大后能盖住 sidebar、TOC、nav。 */
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 9999 !important;
+}
+
+/* 放大后给图本体加一点圆角和阴影，视觉更舒服 */
+.medium-zoom-image--opened {
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* 文档区图片：未放大时也提示可点击 */
+.vp-doc img:not(.no-zoom) {
+  cursor: zoom-in;
+}

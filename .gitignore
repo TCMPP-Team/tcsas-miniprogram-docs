@@ -1,0 +1,29 @@
+# 依赖与构建产物
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+docs/.vitepress/.temp/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+*.log
+
+# ─────────────────────────────────────────────
+# docs/ 默认全部忽略（import_docs.sh 注入的内容不进仓库）
+# 仅保留下面白名单中的骨架文件
+# ─────────────────────────────────────────────
+docs/*
+!docs/.vitepress
+!docs/index.md
+!docs/custom/
+!docs/en/
+
+# en/ 同样默认全部忽略，只保留首页和 custom/
+docs/en/*
+!docs/en/index.md
+!docs/en/custom/
