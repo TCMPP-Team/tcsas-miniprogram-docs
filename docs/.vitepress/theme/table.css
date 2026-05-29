@@ -1,0 +1,32 @@
+/* 表格列宽优化：
+ *
+ * 问题：写写导出的 markdown 表格用 markdown-it 默认 table-layout: auto 渲染时，
+ * 浏览器会把长内容列吃成主导宽度，短表头列（如 2 字"说明"）被压成 1 字宽，
+ * 文字竖排 1 字 1 行，可读性极差。
+ *
+ * 修复：
+ * 1. 全表 td/th 给一个 min-width: 80px 的下限，避免短列被挤死
+ * 2. 单元格内文字 white-space: normal + word-break: break-word，
+ *    长哈希、长 URL 也会换行而不是撑爆容器
+ * 3. 容器 overflow-x: auto 兜底（VitePress 默认就有，这里再保险一次）
+ */
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  table-layout: auto;
+}
+
+.vp-doc th,
+.vp-doc td {
+  min-width: 80px;
+  white-space: normal;
+  word-break: break-word;
+  vertical-align: top;
+}
+
+/* 给表格外层容器允许横向滚动，列加起来超过容器宽时不变形 */
+.vp-doc div[class*="language-"] + table,
+.vp-doc table {
+  overflow-x: auto;
+}
